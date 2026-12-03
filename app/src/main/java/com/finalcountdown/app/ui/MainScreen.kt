@@ -148,7 +148,7 @@ fun MainScreen(viewModel: CountdownViewModel) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = "FINAL COUNTDOWN",
+                                text = "КОГДА",
                                 color = FinalColors.TextPrimary,
                                 fontSize = 13.sp,
                                 fontFamily = FontFamily.Monospace,
