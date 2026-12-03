@@ -461,7 +461,7 @@ private fun HeroCountdownSection(
 private fun MonogramAvatar(name: String) {
     val initials = remember(name) {
         name.trim()
-            .split(Regex("\s+"))
+            .split(" ")
             .filter { it.isNotEmpty() }
             .take(2)
             .joinToString("") { it.first().uppercase() }
