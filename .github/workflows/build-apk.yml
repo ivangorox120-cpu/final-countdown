@@ -1,0 +1,74 @@
+name: Build Final Countdown APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack ZIP if present
+        run: |
+          if [ -f "FinalCountdown-Android-Project.zip" ]; then
+            unzip -o FinalCountdown-Android-Project.zip -x ".github/*"
+            rm -f FinalCountdown-Android-Project.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack Final Countdown Android project" || true
+            git push || true
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Run actuarial unit tests
+        run: gradle testDebugUnitTest --stacktrace
+
+      - name: Generate signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore app/release.keystore \
+            -storetype PKCS12 \
+            -alias finalcountdown \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass finalcountdown2026 \
+            -keypass finalcountdown2026 \
+            -dname "CN=FinalCountdown, OU=Analytics, O=OpenDemographics, L=World, C=XX"
+
+      - name: Build Debug & Release APKs
+        env:
+          KEYSTORE_FILE: release.keystore
+          KEYSTORE_PASSWORD: finalcountdown2026
+          KEY_ALIAS: finalcountdown
+          KEY_PASSWORD: finalcountdown2026
+        run: gradle assembleDebug assembleRelease --stacktrace
+
+      - name: Prepare APK artifacts
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/FinalCountdown-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/FinalCountdown-release-signed.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FinalCountdown-Debug-APK
+          path: dist/FinalCountdown-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FinalCountdown-Release-APK
+          path: dist/FinalCountdown-release-signed.apk
