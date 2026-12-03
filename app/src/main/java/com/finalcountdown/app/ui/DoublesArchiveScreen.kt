@@ -55,9 +55,9 @@ private val folkloreDossiers: List<FolkloreDossierItem> = listOf(
         code = "FILE #01",
         name = "В. В.",
         characterTrait = "Многоликий",
-        shortSummary = "«Мистер П» · С него начались легенды",
-        fullDossier = "Известный многим как некий «Мистер П». По сюжету роликов был хорошим и вежливым мальчиком, каждое утро делал зарядку, но однажды связался с двойниками и покатился.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        shortSummary = "«Мистер П» · Точка отсчёта теорий",
+        fullDossier = "Известный многим как «Мистер П». В сетевых обсуждениях и хронологиях конспирологических версий именно с сопоставления его ранних и поздних фотографий (форма ушных раковин, скул, походка и мимика) началась многолетняя дискуссия о возможных двойниках.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_01
     ),
     FolkloreDossierItem(
@@ -65,8 +65,8 @@ private val folkloreDossiers: List<FolkloreDossierItem> = listOf(
         name = "Пал Лаич",
         characterTrait = "Прескверный",
         shortSummary = "Он же «Застой» / «Движуха» · Притворяется добрым",
-        fullDossier = "В интернет-фольклоре известен под прозвищами «Застой» и «Движуха». По описанию в ролике успешно притворяется добрым, что ему и удаётся.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        fullDossier = "В интернет-фольклоре известен под прозвищами «Застой» и «Движуха». Описывается как самый непредсказуемый из приписываемых образов, который на публике успешно поддерживает доброжелательную манеру общения.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_02
     ),
     FolkloreDossierItem(
@@ -74,17 +74,17 @@ private val folkloreDossiers: List<FolkloreDossierItem> = listOf(
         name = "Ладим Ладимыч",
         characterTrait = "Присутствует",
         shortSummary = "Правая рука Пал Лаича · Речь ближе к человеческой",
-        fullDossier = "Описывается в ролике как правая рука Пал Лаича и одна из наиболее убедительных копий «Мистера П», обладающая речью, наиболее схожей с человеческой.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        fullDossier = "Фигурирует в сетевых классификациях как одна из наиболее убедительных копий «Мистера П». Отмечается максимальное сходство интонаций, дикции и манеры речи с оригиналом.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_03
     ),
     FolkloreDossierItem(
         code = "FILE #04",
         name = "Говорун",
         characterTrait = "Общительный",
-        shortSummary = "Почти идеальный голос · Важные мероприятия",
-        fullDossier = "По легенде из ролика владеет почти идеальным голосом «Мистера П» и чаще всего появляется на важных мероприятиях. Имеет незначительные искажения внешности и не любит, когда его речь прерывают.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        shortSummary = "Почти идеальный голос · Публичные выступления",
+        fullDossier = "Один из ключевых типажей классической таблицы двойников 2010-х годов. В сетевых описаниях именно «Говоруну» приписывают участие в длительных публичных выступлениях, пресс-конференциях и крупных мероприятиях благодаря точному воспроизведению тембра голоса.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_04
     ),
     FolkloreDossierItem(
@@ -92,17 +92,17 @@ private val folkloreDossiers: List<FolkloreDossierItem> = listOf(
         name = "Путин Prime",
         characterTrait = "Отсутствует",
         shortSummary = "Обитает вне реальности и пространства",
-        fullDossier = "Самая загадочная фигура в серии роликов: об этой версии «Мистера П» известно меньше всего. По лору обитает вне реальности и пространства, любит наблюдать, человечность отсутствует.",
-        statusLine = "Семейный статус (по ролику): Не женат?",
+        fullDossier = "Самый мифологизированный образ в интернет-фольклоре: о нём известно меньше всего, ему приписывают существование вне привычной реальности и роль стороннего наблюдателя.",
+        statusLine = "Семейный статус: Не женат?",
         portraitResId = R.drawable.doppel_05
     ),
     FolkloreDossierItem(
         code = "FILE #06",
         name = "Удмурт",
         characterTrait = "Специфический",
-        shortSummary = "Заметные отличия · Закрытые встречи",
-        fullDossier = "По описанию в ролике имеет значительные отличия от внешности «Мистера П», необычную мимику и поведение. Обычно появляется на встречах, где шанс выдать себя минимален; прозвище получил из-за типа лица.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        shortSummary = "Заметные отличия внешности · Закрытые встречи",
+        fullDossier = "Один из самых обсуждаемых типажей таблицы 2010-х годов. Прозвище получил в сети из-за приписываемых отличий в чертах лица и мимике; сторонники конспирологических версий часто ссылаются на него при анализе снимков с коротких региональных и протокольных встреч.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_06
     ),
     FolkloreDossierItem(
@@ -110,35 +110,35 @@ private val folkloreDossiers: List<FolkloreDossierItem> = listOf(
         name = "Мистер П",
         characterTrait = "Присутствовал",
         shortSummary = "Последнее появление ~2010 г. · Истоки легенды",
-        fullDossier = "Персонаж, с которого по сюжету роликов всё и началось. Последнее упоминаемое появление относится примерно к 2010 году, а причина исчезновения в ролике остаётся неизвестной.",
-        statusLine = "Семейный статус (по ролику): Больше не женат",
+        fullDossier = "Образ «оригинального» раннего периода 2000-х годов. В конспирологических теориях утверждается, что заметные визуальные изменения внешности начались после 2010 года, что и породило массовые сравнения фотографий разных десятилетий.",
+        statusLine = "Семейный статус: Больше не женат",
         portraitResId = R.drawable.doppel_07
     ),
     FolkloreDossierItem(
         code = "FILE #08",
         name = "Дядя Володя",
         characterTrait = "Дружелюбный",
-        shortSummary = "Почти всегда в тёмных очках · Недолюбливает Пал Лаича",
-        fullDossier = "В серии роликов представлен как наиболее добродушный персонаж. Отличия от «Мистера П»: манера речи и другой цвет глаз; почти постоянно носит тёмные очки и недолюбливает Пал Лаича.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        shortSummary = "Почти всегда в тёмных очках · Выезды на природу",
+        fullDossier = "Образ, связанный с неформальными поездками и фотосессиями на открытом воздухе. В описаниях выделяется другой манерой речи, частым ношением тёмных очков и более открытым, дружелюбным поведением.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_08
     ),
     FolkloreDossierItem(
         code = "FILE #09",
         name = "Банкетный",
         characterTrait = "Циничный",
-        shortSummary = "Неформальные встречи и банкеты · Инцидент 6613",
-        fullDossier = "По ролику появляется на неформальных мероприятиях, встречах и банкетах. Отличается формой скул, отсутствием родимых пятен и иной мимикой; по сюжету склонен к резким перепадам настроения.",
-        statusLine = "Семейный статус (по ролику): Жена ушла (инцидент 6613)",
+        shortSummary = "Неформальные встречи, банкеты и фото с публикой",
+        fullDossier = "Классический типаж из популярной таблицы двойников 2010-х годов. В сети ему приписывают появление на банкетах, неформальных встречах, репортажах с рукопожатиями и близким общением с толпой (включая широко обсуждавшийся в СМИ визит в Дербент в июне 2023 года). Отмечаются форма скул и иная мимика.",
+        statusLine = "Семейный статус: Жена ушла (инцидент 6613)",
         portraitResId = R.drawable.doppel_09
     ),
     FolkloreDossierItem(
         code = "FILE #10",
         name = "Бункерный",
         characterTrait = "Скрытный",
-        shortSummary = "Почти не появляется вживую · Только трансляции",
-        fullDossier = "По сюжету ролика почти никогда не встречается вживую — появляется лишь на трансляциях и записях, а очевидцы якобы отказывались давать точное описание его внешности.",
-        statusLine = "Семейный статус (по ролику): Не женат",
+        shortSummary = "Видеоконференции, трансляции и закрытый формат",
+        fullDossier = "Прозвище закрепилось в медиапространстве с 2020 года на фоне жёстких антиковидных ограничений и длительных карантинных протоколов. В сети ассоциируется с телемостами, предзаписанными обращениями и встречами за длинным столом.",
+        statusLine = "Семейный статус: Не женат",
         portraitResId = R.drawable.doppel_10
     )
 )
@@ -148,7 +148,7 @@ fun DoublesArchiveSection() {
     var expandedCode by remember { mutableStateOf<String?>("FILE #01") }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Header & Fact-check Attribution Card
+        // 1. Header Card
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -163,50 +163,27 @@ fun DoublesArchiveSection() {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "АРХИВ ДОСЬЕ · 10 ПЕРСОНАЖЕЙ",
+                text = "АРХИВ ДОСЬЕ · 10 ТИПАЖЕЙ",
                 color = FinalColors.CrimsonAccent,
                 fontSize = 10.sp,
                 fontFamily = FontFamily.Monospace,
                 letterSpacing = 1.6.sp
             )
             Text(
-                text = "Легенды и досье о двойниках",
+                text = "Двойники: архив версий и медиаанализ",
                 color = FinalColors.TextPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
-                text = "Сатирические досье по мотивам загруженных роликов. Нажмите на любую карточку, чтобы раскрыть полное описание.",
+                text = "Систематизация популярных интернет-типажей, публикаций СМИ и официальных комментариев по теме двойников. Нажмите на карточку для подробностей.",
                 color = FinalColors.TextSecondary,
                 fontSize = 12.sp,
                 lineHeight = 17.sp
             )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(FinalColors.SurfaceElevated)
-                    .border(1.dp, FinalColors.BorderHairline, RoundedCornerShape(10.dp))
-                    .padding(10.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Info,
-                    contentDescription = null,
-                    tint = FinalColors.CrimsonAccent,
-                    modifier = Modifier.size(15.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "Фактчек: официальные представители Кремля неоднократно отрицали существование двойников. Данный раздел носит исключительно развлекательно-фольклорный характер.",
-                    color = FinalColors.TextMuted,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp
-                )
-            }
         }
 
-        // 10 Expandable Dossier Cards
+        // 2. 10 Expandable Dossier Cards
         folkloreDossiers.forEach { item ->
             val isExpanded = expandedCode == item.code
             Column(
@@ -310,6 +287,86 @@ fun DoublesArchiveSection() {
                     }
                 }
             }
+        }
+
+        // 3. History & Media Analysis Card (Internet Sources)
+        InternetInfoBlockCard(
+            tag = "ХРОНОЛОГИЯ И ПРОИСХОЖДЕНИЕ",
+            title = "Откуда появилась теория о двойниках",
+            bullets = listOf(
+                "2010-е годы: в сети стала вирусной таблица с шестью типажами («Говорун», «Удмурт», «Банкетный», «Кучма», «Синяк», «Дипломат»), где авторы сравнивали форму ушей, скул и мимику на фото разных лет.",
+                "2020–2023 годы: новая волна обсуждений возникла на фоне строгих антиковидных ограничений и контрастных публичных появлений — например, выхода к толпе в Дербенте (Дагестан) в июне 2023 года.",
+                "В СМИ и расследованиях (Business Insider, Newsweek, «Холод») отмечалось, что тема регулярно используется как информационный повод и предмет интернет-фольклора."
+            )
+        )
+
+        // 4. Official Statements & Independent Investigations
+        InternetInfoBlockCard(
+            tag = "ОФИЦИАЛЬНАЯ ПОЗИЦИЯ И ПРОВЕРКА ФАКТОВ",
+            title = "Заявления Кремля и выводы журналистов",
+            bullets = listOf(
+                "Интервью ТАСС (2020): Владимир Путин подтвердил, что в начале 2000-х годов в целях безопасности ему предлагали использовать двойника, но он отказался от этой идеи.",
+                "Дмитрий Песков (Reuters / Forbes, 2023): пресс-секретарь Кремля неоднократно называл слухи о двойниках «абсурдными информационными утками» и заявлял: «У нас только один Путин».",
+                "Прямая линия (14.12.2023): отвечая на вопрос своего ИИ-дипфейка, Путин вновь заявил, что двойников у него нет.",
+                "Расследование «Проекта» (декабрь 2023): журналисты пришли к выводу, что резкие изменения в соблюдении ковидных ограничений объяснялись предвыборной кампанией. Независимых подтверждённых доказательств существования государственных двойников нет."
+            )
+        )
+
+        // 5. Real-world Look-alikes & Actors
+        InternetInfoBlockCard(
+            tag = "ПУБЛИЧНЫЕ ПАРОДИСТЫ И АКТЁРЫ",
+            title = "Реальные люди, похожие на Путина",
+            bullets = listOf(
+                "В открытых публикациях (The Washington Post, Википедия) упоминаются профессиональные актёры-двойники, снимавшиеся в шоу и рекламе: польский двойник Славомир Собала, а также Дмитрий Грачёв, Анатолий Горбунов, Василий Хорохордин и Владимир Белоусов."
+            )
+        )
+    }
+}
+
+@Composable
+private fun InternetInfoBlockCard(
+    tag: String,
+    title: String,
+    bullets: List<String>
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(FinalColors.SurfaceCard)
+            .border(1.dp, FinalColors.BorderHairline, RoundedCornerShape(16.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Outlined.Info,
+                contentDescription = null,
+                tint = FinalColors.CrimsonAccent,
+                modifier = Modifier.size(15.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = tag,
+                color = FinalColors.CrimsonAccent,
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Monospace,
+                letterSpacing = 1.3.sp
+            )
+        }
+        Text(
+            text = title,
+            color = FinalColors.TextPrimary,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        bullets.forEach { bullet ->
+            Text(
+                text = "• $bullet",
+                color = FinalColors.TextSecondary,
+                fontSize = 12.sp,
+                lineHeight = 17.sp
+            )
         }
     }
 }
