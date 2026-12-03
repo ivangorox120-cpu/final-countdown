@@ -14,6 +14,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unpack ZIP if present
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "Unpacking $z..."
+            unzip -o "$z" -x ".github/*"
+            rm -f "$z"
+          done
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack project ZIP" || true
+            git push || true
+          fi
+
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
