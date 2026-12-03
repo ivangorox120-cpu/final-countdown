@@ -1,5 +1,6 @@
 package com.finalcountdown.app.data
 
+import com.finalcountdown.app.R
 import com.finalcountdown.app.model.ActuarialForecast
 import com.finalcountdown.app.model.BiologicalSex
 import com.finalcountdown.app.model.CountdownBreakdown
@@ -43,7 +44,6 @@ object ActuarialEngine {
             dataYear = 2024,
             lifeExpectancyBirthMale = 68.26,
             lifeExpectancyBirthFemale = 78.88,
-            // Calibrated to Rosstat 2023: e60(M)=17.70, e65(M)=14.10; e55(F)=27.04, e65(F)=18.47
             maleParams = GompertzKannistoParams(a = 0.00120, b = 0.00002198, beta = 0.1060, kannistoK = 0.5),
             femaleParams = GompertzKannistoParams(a = 0.00040, b = 0.00000585, beta = 0.1150, kannistoK = 0.5)
         ),
@@ -54,7 +54,6 @@ object ActuarialEngine {
             dataYear = 2023,
             lifeExpectancyBirthMale = 75.79,
             lifeExpectancyBirthFemale = 81.06,
-            // Calibrated to SSA 2023: e60(M)=21.79, e70(M)=14.31, e75(M)=11.15; e60(F)=24.73, e75(F)=13.11
             maleParams = GompertzKannistoParams(a = 0.00060, b = 0.00001897, beta = 0.1010, kannistoK = 0.5),
             femaleParams = GompertzKannistoParams(a = 0.00030, b = 0.00000906, beta = 0.1060, kannistoK = 0.5)
         ),
@@ -69,34 +68,64 @@ object ActuarialEngine {
             femaleParams = GompertzKannistoParams(a = 0.00030, b = 0.00002907, beta = 0.0940, kannistoK = 0.5)
         ),
         CountryDemographics(
-            iso3 = "DEU",
-            nameRu = "Германия",
-            sourceCitation = "ОЭСР Health at a Glance 2025 / ВОЗ GHO",
+            iso3 = "PRK",
+            nameRu = "КНДР",
+            sourceCitation = "World Bank / ООН WPP 2024 / ВОЗ GHO",
             dataYear = 2023,
-            lifeExpectancyBirthMale = 78.70,
-            lifeExpectancyBirthFemale = 83.40,
-            maleParams = GompertzKannistoParams(a = 0.00040, b = 0.00001908, beta = 0.1010, kannistoK = 0.5),
-            femaleParams = GompertzKannistoParams(a = 0.00020, b = 0.00000733, beta = 0.1080, kannistoK = 0.5)
-        ),
-        CountryDemographics(
-            iso3 = "JPN",
-            nameRu = "Япония",
-            sourceCitation = "ОЭСР Health at a Glance 2025 / ВОЗ GHO",
-            dataYear = 2023,
-            lifeExpectancyBirthMale = 81.10,
-            lifeExpectancyBirthFemale = 87.10,
-            maleParams = GompertzKannistoParams(a = 0.00030, b = 0.00000928, beta = 0.1070, kannistoK = 0.5),
-            femaleParams = GompertzKannistoParams(a = 0.00015, b = 0.00000267, beta = 0.1150, kannistoK = 0.5)
+            lifeExpectancyBirthMale = 71.46,
+            lifeExpectancyBirthFemale = 76.80,
+            maleParams = GompertzKannistoParams(a = 0.00090, b = 0.00004600, beta = 0.0950, kannistoK = 0.5),
+            femaleParams = GompertzKannistoParams(a = 0.00050, b = 0.00002200, beta = 0.1010, kannistoK = 0.5)
         ),
         CountryDemographics(
             iso3 = "FRA",
             nameRu = "Франция",
-            sourceCitation = "ОЭСР Health at a Glance 2025 / ВОЗ GHO",
+            sourceCitation = "ООН WPP 2024 / ОЭСР Health at a Glance 2025",
             dataYear = 2023,
-            lifeExpectancyBirthMale = 80.00,
-            lifeExpectancyBirthFemale = 85.70,
+            lifeExpectancyBirthMale = 80.43,
+            lifeExpectancyBirthFemale = 86.09,
             maleParams = GompertzKannistoParams(a = 0.00040, b = 0.00001197, beta = 0.1040, kannistoK = 0.5),
             femaleParams = GompertzKannistoParams(a = 0.00020, b = 0.00000351, beta = 0.1130, kannistoK = 0.5)
+        ),
+        CountryDemographics(
+            iso3 = "IND",
+            nameRu = "Индия",
+            sourceCitation = "World Bank 2023–2024 / ООН WPP 2024",
+            dataYear = 2023,
+            lifeExpectancyBirthMale = 70.52,
+            lifeExpectancyBirthFemale = 73.60,
+            maleParams = GompertzKannistoParams(a = 0.00100, b = 0.00005500, beta = 0.0930, kannistoK = 0.5),
+            femaleParams = GompertzKannistoParams(a = 0.00070, b = 0.00003500, beta = 0.0970, kannistoK = 0.5)
+        ),
+        CountryDemographics(
+            iso3 = "TUR",
+            nameRu = "Турция",
+            sourceCitation = "World Bank / ООН WPP 2024 / ВОЗ GHO",
+            dataYear = 2023,
+            lifeExpectancyBirthMale = 74.80,
+            lifeExpectancyBirthFemale = 80.60,
+            maleParams = GompertzKannistoParams(a = 0.00060, b = 0.00002400, beta = 0.1000, kannistoK = 0.5),
+            femaleParams = GompertzKannistoParams(a = 0.00030, b = 0.00001100, beta = 0.1050, kannistoK = 0.5)
+        ),
+        CountryDemographics(
+            iso3 = "BLR",
+            nameRu = "Беларусь",
+            sourceCitation = "ООН WPP 2024 / ВОЗ GHO",
+            dataYear = 2023,
+            lifeExpectancyBirthMale = 69.50,
+            lifeExpectancyBirthFemale = 79.10,
+            maleParams = GompertzKannistoParams(a = 0.00110, b = 0.00002600, beta = 0.1030, kannistoK = 0.5),
+            femaleParams = GompertzKannistoParams(a = 0.00040, b = 0.00000650, beta = 0.1140, kannistoK = 0.5)
+        ),
+        CountryDemographics(
+            iso3 = "UKR",
+            nameRu = "Украина",
+            sourceCitation = "World Bank 2023 / ООН WPP 2024 / ВОЗ GHO",
+            dataYear = 2023,
+            lifeExpectancyBirthMale = 66.90,
+            lifeExpectancyBirthFemale = 77.60,
+            maleParams = GompertzKannistoParams(a = 0.00130, b = 0.00002500, beta = 0.1050, kannistoK = 0.5),
+            femaleParams = GompertzKannistoParams(a = 0.00045, b = 0.00000750, beta = 0.1130, kannistoK = 0.5)
         )
     ).associateBy { it.iso3 }
 
@@ -104,17 +133,18 @@ object ActuarialEngine {
         PublicFigure(
             id = "putin_vv",
             fullName = "Владимир Владимирович Путин",
-            subtitle = "Государственный деятель · Россия",
+            subtitle = "Президент России",
             birthDate = LocalDate.of(1952, 10, 7),
             sex = BiologicalSex.MALE,
             countryIso3 = "RUS",
             photoUrl = "https://upload.wikimedia.org/wikipedia/commons/a/a3/Vladimir_Putin_portrait_%282024-02-23%29.png",
-            photoCredit = "Wikimedia Commons (CC BY 4.0, Kremlin.ru)"
+            photoCredit = "Пользовательский аватар",
+            localAvatarResId = R.drawable.avatar_putin
         ),
         PublicFigure(
             id = "trump_dj",
             fullName = "Дональд Джон Трамп",
-            subtitle = "Государственный деятель · США",
+            subtitle = "Президент США",
             birthDate = LocalDate.of(1946, 6, 14),
             sex = BiologicalSex.MALE,
             countryIso3 = "USA",
@@ -124,7 +154,7 @@ object ActuarialEngine {
         PublicFigure(
             id = "xi_jinping",
             fullName = "Си Цзиньпин",
-            subtitle = "Государственный деятель · Китай",
+            subtitle = "Председатель КНР · Китай",
             birthDate = LocalDate.of(1953, 6, 15),
             sex = BiologicalSex.MALE,
             countryIso3 = "CHN",
@@ -132,24 +162,64 @@ object ActuarialEngine {
             photoCredit = "Wikimedia Commons (CC BY 4.0)"
         ),
         PublicFigure(
-            id = "merkel_a",
-            fullName = "Ангела Меркель",
-            subtitle = "Политик · Германия",
-            birthDate = LocalDate.of(1954, 7, 17),
-            sex = BiologicalSex.FEMALE,
-            countryIso3 = "DEU",
-            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/b/bf/Angela_Merkel._Tallinn_Digital_Summit.jpg",
-            photoCredit = "Wikimedia Commons (CC BY 2.0)"
+            id = "kim_jong_un",
+            fullName = "Ким Чен Ын",
+            subtitle = "Верховный руководитель КНДР · Северная Корея",
+            birthDate = LocalDate.of(1984, 1, 8),
+            sex = BiologicalSex.MALE,
+            countryIso3 = "PRK",
+            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/a/a2/Kim_Jong-Un.jpg",
+            photoCredit = "Wikimedia Commons (CC BY 4.0)"
         ),
         PublicFigure(
-            id = "buffett_w",
-            fullName = "Уоррен Эдвард Баффетт",
-            subtitle = "Инвестор · США",
-            birthDate = LocalDate.of(1930, 8, 30),
+            id = "macron_e",
+            fullName = "Эмманюэль Макрон",
+            subtitle = "Президент Франции",
+            birthDate = LocalDate.of(1977, 12, 21),
             sex = BiologicalSex.MALE,
-            countryIso3 = "USA",
-            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg",
+            countryIso3 = "FRA",
+            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/0/08/PortraitMacron.jpg",
+            photoCredit = "Wikimedia Commons (CC BY-SA 4.0)"
+        ),
+        PublicFigure(
+            id = "modi_n",
+            fullName = "Нарендра Моди",
+            subtitle = "Премьер-министр Индии",
+            birthDate = LocalDate.of(1950, 9, 17),
+            sex = BiologicalSex.MALE,
+            countryIso3 = "IND",
+            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/4/42/Narendra_Modi_Official_Portrait_2024_cropped.jpg",
+            photoCredit = "Wikimedia Commons (CC BY 4.0)"
+        ),
+        PublicFigure(
+            id = "erdogan_rt",
+            fullName = "Реджеп Тайип Эрдоган",
+            subtitle = "Президент Турции",
+            birthDate = LocalDate.of(1954, 2, 26),
+            sex = BiologicalSex.MALE,
+            countryIso3 = "TUR",
+            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/a/a1/Recep_Tayyip_Erdogan_portrait.JPG",
+            photoCredit = "Wikimedia Commons (CC BY-SA 3.0)"
+        ),
+        PublicFigure(
+            id = "lukashenko_a",
+            fullName = "Александр Лукашенко",
+            subtitle = "Президент Беларуси",
+            birthDate = LocalDate.of(1954, 8, 30),
+            sex = BiologicalSex.MALE,
+            countryIso3 = "BLR",
+            photoUrl = "https://upload.wikimedia.org/wikipedia/commons/d/d1/Alexander_Lukashenko_2020.jpg",
             photoCredit = "Wikimedia Commons (Public Domain)"
+        ),
+        PublicFigure(
+            id = "zelenskyy_v",
+            fullName = "Владимир Зеленский",
+            subtitle = "Президент Украины",
+            birthDate = LocalDate.of(1978, 1, 25),
+            sex = BiologicalSex.MALE,
+            countryIso3 = "UKR",
+            photoUrl = null,
+            photoCredit = ""
         )
     )
 

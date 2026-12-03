@@ -11,9 +11,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -64,6 +67,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -72,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.SubcomposeAsyncImage
+import coil.request.ImageRequest
 import com.finalcountdown.app.data.ActuarialEngine
 import com.finalcountdown.app.model.BiologicalSex
 import com.finalcountdown.app.model.CountdownBreakdown
@@ -91,6 +98,7 @@ import java.util.Locale
 fun MainScreen(viewModel: CountdownViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showPersonSheet by remember { mutableStateOf(false) }
+    var selectedTab by remember { mutableStateOf(0) }
 
     val pulseTransition = rememberInfiniteTransition(label = "telemetryPulse")
     val pulseAlpha by pulseTransition.animateFloat(
@@ -138,14 +146,24 @@ fun MainScreen(viewModel: CountdownViewModel) {
                                 .background(FinalColors.CrimsonAccent)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "FINAL COUNTDOWN",
-                            color = FinalColors.TextPrimary,
-                            fontSize = 13.sp,
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 2.2.sp
-                        )
+                        Column {
+                            Text(
+                                text = "FINAL COUNTDOWN",
+                                color = FinalColors.TextPrimary,
+                                fontSize = 13.sp,
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 2.0.sp
+                            )
+                            Text(
+                                text = "LIVE · ${state.liveClockText}",
+                                color = FinalColors.CrimsonAccent,
+                                fontSize = 10.sp,
+                                fontFamily = FontFamily.Monospace,
+                                letterSpacing = 1.2.sp,
+                                style = TextStyle(fontFeatureSettings = "tnum")
+                            )
+                        }
                     }
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -197,50 +215,97 @@ fun MainScreen(viewModel: CountdownViewModel) {
                 }
             }
 
-            // 2. Hero Centerpiece: Portrait, Name, Auto-Age & Giant Digital Countdown
+            // Top Mode Switcher: Countdown vs Global War Risk Monitor
             item {
-                HeroCountdownSection(
-                    person = state.selectedPerson,
-                    forecast = state.forecast,
-                    scenario = state.selectedScenario,
-                    countdown = state.countdown
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(FinalColors.SurfaceCard)
+                        .border(1.dp, FinalColors.BorderHairline, RoundedCornerShape(12.dp))
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    listOf("ТАЙМЕР", "ВОЙНА", "ДВОЙНИКИ").forEachIndexed { idx, title ->
+                        val active = selectedTab == idx
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(9.dp))
+                                .background(if (active) FinalColors.CrimsonAccent else Color.Transparent)
+                                .clickable { selectedTab = idx }
+                                .padding(vertical = 9.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = title,
+                                color = if (active) FinalColors.TextPrimary else FinalColors.TextSecondary,
+                                fontSize = 11.sp,
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                                letterSpacing = 1.2.sp
+                            )
+                        }
+                    }
+                }
             }
 
-            // 3. Scenario Switcher (Pessimistic / Central / Optimistic)
-            item {
-                ScenarioSelectorRow(
-                    selectedScenario = state.selectedScenario,
-                    onSelect = viewModel::selectScenario
-                )
-            }
+            if (selectedTab == 0) {
+                // 2. Hero Centerpiece: Portrait, Name, Auto-Age & Giant Digital Countdown
+                item {
+                    HeroCountdownSection(
+                        person = state.selectedPerson,
+                        forecast = state.forecast,
+                        scenario = state.selectedScenario,
+                        countdown = state.countdown
+                    )
+                }
 
-            // 4. Uncertainty Scale Bar (IQR + Mean e(x))
-            item {
-                RemainingUncertaintyBar(
-                    forecast = state.forecast,
-                    selectedScenario = state.selectedScenario
-                )
-            }
+                // 3. Scenario Switcher
+                item {
+                    ScenarioSelectorRow(
+                        selectedScenario = state.selectedScenario,
+                        onSelect = viewModel::selectScenario
+                    )
+                }
 
-            // 5. Survival Probability Curve Chart + Target Age Inspector
-            item {
-                SurvivalProbabilityChartCard(
-                    forecast = state.forecast,
-                    selectedScenario = state.selectedScenario,
-                    inspectedAge = state.inspectedAge,
-                    inspectedProbability = state.inspectedSurvivalProb,
-                    onInspectAgeChange = viewModel::updateInspectedAge
-                )
-            }
+                // 4. Uncertainty Scale Bar (IQR + Mean e(x))
+                item {
+                    RemainingUncertaintyBar(
+                        forecast = state.forecast,
+                        selectedScenario = state.selectedScenario
+                    )
+                }
 
-            // 6. Methodology, Sources & Last Update Footer
-            item {
-                MethodologyAndSourceCard(
-                    forecast = state.forecast,
-                    syncStatus = state.syncStatusMessage
-                )
-                Spacer(modifier = Modifier.height(16.dp))
+                // 5. Survival Probability Curve Chart + Target Age Inspector
+                item {
+                    SurvivalProbabilityChartCard(
+                        forecast = state.forecast,
+                        selectedScenario = state.selectedScenario,
+                        inspectedAge = state.inspectedAge,
+                        inspectedProbability = state.inspectedSurvivalProb,
+                        onInspectAgeChange = viewModel::updateInspectedAge
+                    )
+                }
+
+                // 6. Methodology, Sources & Last Update Footer
+                item {
+                    MethodologyAndSourceCard(
+                        forecast = state.forecast,
+                        syncStatus = state.syncStatusMessage
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            } else if (selectedTab == 1) {
+                item {
+                    GlobalWarSection()
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            } else {
+                item {
+                    DoublesArchiveSection()
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
             }
         }
     }
@@ -319,9 +384,26 @@ private fun HeroCountdownSection(
                 .padding(4.dp),
             contentAlignment = Alignment.Center
         ) {
-            if (!person.photoUrl.isNullOrBlank()) {
+            if (person.localAvatarResId != null) {
+                Image(
+                    painter = painterResource(id = person.localAvatarResId),
+                    contentDescription = person.fullName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                )
+            } else if (!person.photoUrl.isNullOrBlank()) {
+                val context = LocalContext.current
+                val imageRequest = remember(person.photoUrl) {
+                    ImageRequest.Builder(context)
+                        .data(person.photoUrl)
+                        .addHeader("User-Agent", "FinalCountdownAndroid/1.0 (https://github.com/ivangorox120-cpu/final-countdown)")
+                        .crossfade(true)
+                        .build()
+                }
                 SubcomposeAsyncImage(
-                    model = person.photoUrl,
+                    model = imageRequest,
                     contentDescription = person.fullName,
                     contentScale = ContentScale.Crop,
                     colorFilter = ColorFilter.colorMatrix(grayscaleMatrix),
@@ -372,7 +454,7 @@ private fun HeroCountdownSection(
             Text(
                 text = String.format(
                     Locale.US,
-                    "ВОЗРАСТ: %d л. %d мес. %d дн. (%.2f)",
+                    "ВОЗРАСТ: %d л. %d мес. %d дн. (%.7f)",
                     age.years,
                     age.months,
                     age.days,
@@ -507,7 +589,8 @@ private fun CountdownUnitBlock(
                 fontSize = fontSize,
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Light,
-                letterSpacing = (-1).sp
+                letterSpacing = (-1).sp,
+                style = TextStyle(fontFeatureSettings = "tnum")
             )
         }
         Text(
@@ -683,6 +766,7 @@ private fun PersonPickerSheetContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
             .padding(bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -795,25 +879,17 @@ private fun PersonPickerSheetContent(
                 }
             }
 
-            // Country selector pills
+            // Country selector pills (rows of 3)
             val countries = ActuarialEngine.builtInCountries.values.toList()
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                countries.take(3).forEach { c ->
-                    CountryChip(c.nameRu, selectedCountry == c.iso3, Modifier.weight(1f)) {
-                        selectedCountry = c.iso3
-                    }
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                countries.drop(3).forEach { c ->
-                    CountryChip(c.nameRu, selectedCountry == c.iso3, Modifier.weight(1f)) {
-                        selectedCountry = c.iso3
+            countries.chunked(3).forEach { rowCountries ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    rowCountries.forEach { c ->
+                        CountryChip(c.nameRu, selectedCountry == c.iso3, Modifier.weight(1f)) {
+                            selectedCountry = c.iso3
+                        }
                     }
                 }
             }

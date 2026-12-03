@@ -162,7 +162,7 @@ fun RemainingUncertaintyBar(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             QuantileMiniStat(
-                label = "P25 (Пессим.)",
+                label = "P25 (Оптим.)",
                 value = String.format(Locale.US, "+%.1f л.", forecast.p25RemainingYears),
                 highlighted = selectedScenario == ForecastScenario.PESSIMISTIC
             )
@@ -172,7 +172,7 @@ fun RemainingUncertaintyBar(
                 highlighted = selectedScenario == ForecastScenario.CENTRAL
             )
             QuantileMiniStat(
-                label = "P75 (Оптим.)",
+                label = "P75 (Пессим.)",
                 value = String.format(Locale.US, "+%.1f л.", forecast.p75RemainingYears),
                 highlighted = selectedScenario == ForecastScenario.OPTIMISTIC
             )

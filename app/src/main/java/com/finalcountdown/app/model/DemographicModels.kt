@@ -1,5 +1,6 @@
 package com.finalcountdown.app.model
 
+import androidx.annotation.DrawableRes
 import java.time.LocalDate
 
 enum class BiologicalSex(val labelRu: String, val whoCode: String) {
@@ -15,11 +16,11 @@ enum class ForecastScenario(
     val descriptionRu: String
 ) {
     PESSIMISTIC(
-        titleRu = "Пессимистичный",
-        shortLabel = "Пессим.",
+        titleRu = "Оптимистичный",
+        shortLabel = "Оптим.",
         quantileLabel = "P25 · 75% дожития",
         survivalThreshold = 0.75,
-        descriptionRu = "Нижний квартиль (P25): 75% людей данной демографической группы достигают этого рубежа."
+        descriptionRu = "Нижний квартиль (P25): короткий горизонт — 75% людей данной демографической группы достигают этого рубежа."
     ),
     CENTRAL(
         titleRu = "Центральный",
@@ -29,11 +30,11 @@ enum class ForecastScenario(
         descriptionRu = "Медианная статистическая оценка (P50): равная 50% вероятность прожить больше или меньше этого срока."
     ),
     OPTIMISTIC(
-        titleRu = "Оптимистичный",
-        shortLabel = "Оптим.",
+        titleRu = "Пессимистичный",
+        shortLabel = "Пессим.",
         quantileLabel = "P75 · 25% дожития",
         survivalThreshold = 0.25,
-        descriptionRu = "Верхний квартиль (P75): 25% людей данной возрастной и страновой когорты преодолевают этот рубеж."
+        descriptionRu = "Верхний квартиль (P75): длинный горизонт — 25% людей данной возрастной и страновой когорты преодолевают этот рубеж."
     )
 }
 
@@ -69,12 +70,13 @@ data class PublicFigure(
     val countryIso3: String,
     val photoUrl: String?,
     val photoCredit: String,
+    @DrawableRes val localAvatarResId: Int? = null,
     val isCustom: Boolean = false
 )
 
 data class SurvivalPoint(
     val ageYears: Double,
-    val probability: Double // Conditional survival S(age | currentAge) in [0.0, 1.0]
+    val probability: Double
 )
 
 data class CountdownBreakdown(
@@ -100,13 +102,13 @@ data class ActuarialForecast(
     val sourceLabel: String,
     val isLiveWhoData: Boolean,
     val lifeExpectancyAtBirth: Double,
-    val conditionalRemainingMeanYears: Double, // e(x)
-    val annualMortalityHazardPercent: Double,  // q_x * 100
-    val p10RemainingYears: Double,             // 90% survival
-    val p25RemainingYears: Double,             // 75% survival (Pessimistic)
-    val p50RemainingYears: Double,             // 50% survival (Central / Median)
-    val p75RemainingYears: Double,             // 25% survival (Optimistic)
-    val p90RemainingYears: Double,             // 10% survival
+    val conditionalRemainingMeanYears: Double,
+    val annualMortalityHazardPercent: Double,
+    val p10RemainingYears: Double,
+    val p25RemainingYears: Double,
+    val p50RemainingYears: Double,
+    val p75RemainingYears: Double,
+    val p90RemainingYears: Double,
     val survivalCurve: List<SurvivalPoint>,
     val lastUpdatedEpochMillis: Long
 ) {
